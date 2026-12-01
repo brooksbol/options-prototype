@@ -2,6 +2,7 @@
 
 **Date:** August 2026
 **Status:** Active development methodology
+**Also called:** 3AM. The related **4AM** (Four-Actor Model) appears only in `journal/project-journal-2.md` ("Four-Actor Model learning"); for a plain-language guide to 3AM, 4AM and "4AM v2" see the [Portfolio multi-actor protocols guide](https://github.com/brooksbol/portfolio/blob/main/architecture/multi-actor-protocols.md).
 **Related:** `cognitive-role-separation.md` (the domain-independent design principle this methodology applies)
 
 ---

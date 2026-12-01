@@ -31,6 +31,10 @@ For communication with an existing Claude Code session, read [the existing-sessi
 
 **Contact first, prepare in parallel.** When involving another agent, send the initial bounded request and establish the work split before building a harness or doing lengthy setup. Prepare independent work in parallel and report blockers promptly; do not leave the partner waiting while silently preparing. Keep actual measurements or dependent actions serial when correctness or test fairness requires it.
 
+## Multi-actor protocols (3AM / 4AM)
+
+**3AM** is the Three-Actor Model (`docs/foundations/three-actor-model.md`). **4AM / "4AM v2"** adds an independent challenger/reconciler seat; it has no separate adopted spec. Plain-language guide, observed practice, live-operations exemption and known gaps: [multi-actor protocols guide](https://github.com/brooksbol/portfolio/blob/main/architecture/multi-actor-protocols.md). Roles grant no execution authority.
+
 ## Separation of audiences
 
 - `AGENTS.md`: entry and routing instructions for AI actors.
