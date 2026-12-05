@@ -4,6 +4,24 @@
 
 This file is the canonical *entry point* for AI actors, not a new or competing source of Wheelwright Product meaning, governance, execution permission, or architecture. The authoritative documentation model remains in `docs/README.md`; detailed agent cold-start routing is in `docs/AGENTS.md`.
 
+## Development storage on the Principal’s Mac
+
+On this Mac, use `~/dev/<workstream>/` for new bulk research outputs,
+simulations, retained review artifacts and scratch data. `~/dev` is a symlink
+to the 250 GB external APFS partition, not the Time Machine partition.
+Before creating outputs, resolve `~/dev` and check its mounted volume UUID with
+`diskutil info -plist`; it must be `2DA80A8C-F67A-4C73-BFD9-31C986189F2C`.
+If the volume is absent, wrong or lacks sufficient space, stop the affected job;
+do not recreate `~/dev` or silently fall back to internal storage, Downloads,
+Application Support or internal temporary directories for bulk outputs.
+
+Existing operational runtime, databases, credentials, shared locks/pacing,
+active source checkouts and essential agent state keep their current locations.
+This rule does not authorize moving them or deleting retained evidence. Existing
+migration links must be preserved. Other machines and cloud runners require
+their own verified storage mapping; never create this Mac’s paths there. These
+are agent instructions, not demonstrated sandbox enforcement.
+
 ## Product-first proof obligation
 
 Before proposing a new solution, recover the closest accepted working Product precedent and applicable architectural invariants. Use RECOVER → REUSE → COMPOSE → EXTEND → INVENT. Proof begins with the Product outcome and continues through architecture, design, implementation and delivery; an actor's declaration of compliance is not proof. Read `docs/mandates/product-first-continuous-engineering-2026-10-13.md` and the applicable fitness controls during bootstrap. This instruction is mandatory context, not a new approval ceremony or an execution grant. See `docs/AGENTS.md` for evidence obligations and the limits of current enforcement.
