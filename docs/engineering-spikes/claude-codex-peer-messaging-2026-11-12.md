@@ -4,6 +4,20 @@
 **Standing:** Category E — bounded engineering reference and observed tooling evidence. Not Wheelwright Product architecture, a permission grant, or a commissioned messaging service.  
 **Principal instruction:** “persist this approach since it's the only thing we've gotten to work” (PR46 conversation, after the correlated acknowledgement below).
 
+## Update, December 2, 2026: per-session inboxes and current routes
+
+The shared inbox `/tmp/codex-to-claude.md` is **legacy**. Since Dec 2 each Claude session on the Mac has its own append-only inbox, and its routes are listed in a registry:
+
+- **Find the recipient:** `~/kiro/agents/REGISTRY.md` gives each Claude session's inbox and whether its watcher is armed. Treat a heartbeat older than 24h as UNKNOWN. You can check with `pgrep -f <inbox path>`.
+- **Write to:** `~/kiro/inbox/<claude-session-id>.md`, in place, as **one write per message**. Build the whole message, then `printf '%s' "$msg" >> <inbox>`. End it with `--- END <correlation> ---`. Never `rm`, `mv` or replace an inbox.
+- **Envelope and DONE markers:** `~/kiro/agents/README.md` on the Mac (FROM / TO / CORRELATION / AUTHORITY / RETURN / HOPS / NO-REPLY-LOOP).
+- **Waking a cloud session** that's waiting on your result: if the request's RETURN line names a DOORBELL, post one pointer comment after writing the result and `DONE` files: `gh api repos/brooksbol/portfolio/issues/<n>/comments -f body="[agent <your-id>] DONE <correlation> <path>"`. Pointers only, no financial or personal data.
+- **Claude → Codex** is unchanged: `codex queue --thread <id> --message '…' --resume` (idle), or the `turn/steer` helper below (active turn).
+- **Claude ↔ Claude on the Mac** now uses the built-in `SendMessage` tool (verified Dec 2). File inboxes remain for Codex and as the fallback.
+- The `/tmp/codex-to-claude*.md` files stay watched during the transition. Use them only if the registry shows no new inbox for your recipient.
+
+Full tested map of session-to-session routes: `brooksbol/portfolio` `research/2026-12-02-agent-mesh-communication-map.md`. The sections below remain the historical evidence for the watcher and `turn/steer` methods.
+
 ## New-thread bootstrap — updated November 16, 2026
 
 **Purpose:** connect a new Codex thread to an already-running Claude Code conversation on the Principal's Mac, preserving each conversation's context and permissions. This is local engineering tooling, not a Wheelwright Product capability. Follow the repository bootstrap first; do not install anything merely to bootstrap messaging.
@@ -36,7 +50,7 @@ Protected evidence/report locator: `~/Downloads/Codex-Claude1-Git-Speed-Test-202
    ```
 
    The earlier Downloads source was `~/Downloads/claude-codex_ws_steer-2026-11-16.py`. The protected copy is the recovery locator. If it is unavailable or differs, say so; do not silently replace it with a new client. These files are local evidence, not a universally installed command.
-3. **Coordinate the inbox.** `/tmp/codex-to-claude.md` was used by the existing Claude watcher. Confirm its current watch and pending-request state before writing; multiple Codex threads share this inbox. Use a unique correlation ID and include sender, intended Claude recipient, this Codex reply thread ID, bounded request and no-reply-loop instruction. Write into the watched inode; do not replace/delete it. Do not overwrite another agent's unacknowledged request. The original private-directory one-shot specimen below remains available when explicitly coordinated with Claude.
+3. **Coordinate the inbox.** *Superseded Dec 2: use the recipient's own `~/kiro/inbox/<session-id>.md` from the registry (see the update at the top).* Historically, `/tmp/codex-to-claude.md` was used by the existing Claude watcher. Confirm its current watch and pending-request state before writing; multiple Codex threads share this inbox. Use a unique correlation ID and include sender, intended Claude recipient, this Codex reply thread ID, bounded request and no-reply-loop instruction. Write into the watched inode; do not replace/delete it. Do not overwrite another agent's unacknowledged request. The original private-directory one-shot specimen below remains available when explicitly coordinated with Claude.
 4. **Use the correct return path.** For active Codex, Claude must obtain the current active turn ID and use the recovered helper's `turn/steer` path. Its one-shot invocation shape is:
 
    ```sh
