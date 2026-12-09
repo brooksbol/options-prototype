@@ -134,6 +134,18 @@ The goal is trustworthy progress with minimum sufficient coordination, not a gov
 
 **Evidence:** `WARNING-operating-model-reality-report-FINAL.md`; `foundations/multi-actor-repeatability-temporal-synchronization.md`.
 
+### 15. Secure secret storage does not establish least privilege or execution containment
+
+A credential stored in a managed encrypted secret is **not** safe merely because it was kept out of Git, and client-side identity checks are **not** a permissions boundary for the underlying credential.
+
+**Known failure (December 8, 2026):** Savile's GitHub Projects synchronization functioned correctly using a repository Actions secret holding an owner-associated classic PAT with `repo` and `project` scopes. Code checked the designated repository and Project, but other eligible workflows could potentially exercise the broader token against unrelated owner-accessible private repositories. Portfolio's copy of the pattern was stopped before activation after independent challenge. There was **no observed credential leak**; the exploitable trust-path conditions and broad-privilege design were the material concern.
+
+**Before new credential-bearing automation is accepted:** apply the institution's [adopted AWS Well-Architected engineering standard](https://github.com/brooksbol/portfolio/blob/main/governance/engineering-well-architected.md). Identify exact machine identity, effective resources/actions, all trigger/workflow/branch execution paths, worst-case credential misuse, short-lived and split-privilege alternatives, enforced secret restrictions, monitoring/rotation/revocation and negative-case evidence. An author cannot independently certify the security boundary.
+
+**Failure signature:** functional tests pass, code contains no keys, encrypted secret is configured, yet the workload can still exercise owner-wide permissions if an unintended workflow gains access.
+
+**Evidence / authority:** [Portfolio Principal adoption](https://github.com/brooksbol/portfolio/blob/main/decisions/2026-12-08-aws-well-architected-standard.md), [ENG-001](https://github.com/brooksbol/portfolio/blob/main/governance/engineering-well-architected.md), [independent architectural review](https://github.com/brooksbol/portfolio/pull/31), [engineering security reconciliation](https://github.com/brooksbol/portfolio/pull/32). No historical deployment/security result is retroactively certified.
+
 ---
 
 ## The recurring meta-failure
