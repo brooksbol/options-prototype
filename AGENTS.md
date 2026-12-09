@@ -50,6 +50,10 @@ For communication with an existing Claude Code session, read [the existing-sessi
 
 **Contact first, prepare in parallel.** When involving another agent, send the initial bounded request and establish the work split before building a harness or doing lengthy setup. Prepare independent work in parallel and report blockers promptly; do not leave the partner waiting while silently preparing. Keep actual measurements or dependent actions serial when correctness or test fairness requires it.
 
+## Institution-wide engineering standard — AWS Well-Architected
+
+For consequential engineering, especially privileged automation, CI/CD, secret-bearing integration and deployment work, read the Portfolio institution's [adopted AWS Well-Architected standard (ENG-001)](https://github.com/brooksbol/portfolio/blob/main/governance/engineering-well-architected.md) and the corresponding [Principal decision](https://github.com/brooksbol/portfolio/blob/main/decisions/2026-12-08-aws-well-architected-standard.md). Apply the six pillars proportionately and verify effective least privilege, execution-path containment, negative-case tests, operability, rollback and nonauthor review **before new production activation**. A successful application or encrypted Actions secret is not security acceptance. See [known failure mode 15](docs/KNOWN-FAILURE-MODES.md). This is a review baseline, **not** permission to trade, install credentials, deploy changes or override Wheelwright's own adopted Product authority and release controls.
+
 ## Multi-actor protocols (3AM / 4AM)
 
 **3AM** is the Three-Actor Model (`docs/foundations/three-actor-model.md`). **4AM / "4AM v2"** adds an independent challenger/reconciler seat; it has no separate adopted spec. Plain-language guide, observed practice, live-operations exemption and known gaps: [multi-actor protocols guide](https://github.com/brooksbol/portfolio/blob/main/architecture/multi-actor-protocols.md). Roles grant no execution authority.
